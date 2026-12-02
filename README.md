@@ -1,138 +1,159 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" width="100%" alt="Street Brawl Companion — In-Game Deadlock Mod" />
+  <img src="docs/assets/hero.svg" width="100%" alt="Street Brawl Companion: the best card, the next upgrade and everyone's build, drawn right into the Street Brawl HUD." />
 </p>
 
 <p align="center">
-  <a href="https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest"><img src="https://img.shields.io/badge/release-v0.9.0-D4B475?style=flat-square&labelColor=0E100C" alt="Release v0.9.0" /></a>
-  <img src="https://img.shields.io/badge/deadlock_client-6894-C49B55?style=flat-square&labelColor=0E100C" alt="Deadlock Client 6894" />
-  <img src="https://img.shields.io/badge/CompLock_HUD%2B%2B-Compatible-62E59B?style=flat-square&labelColor=0E100C" alt="CompLock HUD++ Compatible" />
-  <img src="https://img.shields.io/badge/read--only-local_only-8C6F3E?style=flat-square&labelColor=0E100C" alt="Read-Only and Local" />
-  <img src="https://img.shields.io/badge/platform-Linux_%26_Windows-1D1F19?style=flat-square&labelColor=0E100C" alt="Linux and Windows" />
+  <a href="https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest"><img src="https://img.shields.io/github/v/release/rndaom/deadlock-street-brawl-companion?style=for-the-badge&label=release&labelColor=0E100C&color=D4B475" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Frndaom.github.io%2Fdeadlock-street-brawl-companion%2Fversion.json&query=%24.clientVersion&label=deadlock%20client&style=for-the-badge&labelColor=0E100C&color=C49B55" alt="Deadlock client" />
+  <img src="https://img.shields.io/badge/works%20with-CompLock%20HUD%2B%2B-8C6F3E?style=for-the-badge&labelColor=0E100C" alt="Works with CompLock HUD++" />
+  <a href="https://github.com/rndaom/deadlock-street-brawl-companion/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rndaom/deadlock-street-brawl-companion/ci.yml?branch=main&style=for-the-badge&label=tests&labelColor=0E100C&color=62E59B" alt="Tests" /></a>
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> &#x00B7;
-  <a href="#features">Features</a> &#x00B7;
-  <a href="#auto-update">Auto-Update</a> &#x00B7;
-  <a href="#build-from-source">Build from Source</a> &#x00B7;
-  <a href="#patch-refresh">Patch Refresh</a>
+  <a href="https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest"><img src="docs/assets/btn-download.svg" height="56" alt="Download the mod" /></a>
+  &nbsp;
+  <a href="#auto-update"><img src="docs/assets/btn-autoupdate.svg" height="56" alt="Set up auto-update" /></a>
 </p>
 
-<p align="center"><img src="docs/assets/rule.svg" width="100%" alt="" /></p>
+<br />
 
-## Install
+<p align="center">
+  <img src="docs/assets/showcase.svg" width="100%" alt="Illustration of the draft screen: the companion stamps Headhunter as the best pick at +3.5, dims the other two cards, and explains the call in a column on the left." />
+  <br />
+  <sub><i>How the draft looks with the companion. Illustration; item names and numbers are examples.</i></sub>
+</p>
 
-1. Download **`street_brawl_companion_dir.vpk`** from the **[Latest Release](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest)**.
-2. Copy it into `<Deadlock>/game/citadel/addons/` as the next free `pakNN_dir.vpk` slot (for example `pak01_dir.vpk`, or `pak08_dir.vpk` after **CompLock HUD++**).
-3. Make sure `<Deadlock>/game/citadel/gameinfo.gi` loads `citadel/addons` inside `SearchPaths` (`CompLock` and the auto-updater both set this up automatically):
+<br />
 
-   ```text
-   Mod     citadel
-   Write   citadel
-   Game    citadel/addons
-   Game    citadel
-   ```
+<a name="features"></a>
+<img src="docs/assets/chapter-features.svg" width="100%" alt="Chapter I: What it does" />
 
-4. Launch Deadlock. Remove the mod anytime by deleting its `pakNN_dir.vpk` file from `addons/`.
+<p align="center">
+  <img src="docs/assets/feature-draft.svg" width="49%" alt="01 Draft advice: the best card is stamped in under 30 ms, with win-rate edges on every card and a call when a re-roll beats all three." />
+  <img src="docs/assets/feature-builds.svg" width="49%" alt="02 Live builds: tracks your items, your team's and the enemy's, plus live bullet and spirit resist, and keeps the picks inside your active-item cap." />
+  <br />
+  <img src="docs/assets/feature-tab.svg" width="49%" alt="03 Tab ability guide: hold Tab and the next upgrade lights up on your own ability bar, with a small reminder when AP is waiting." />
+  <img src="docs/assets/feature-settings.svg" width="49%" alt="04 Escape settings: tune callouts, detail, dimming, animations and UI scale from Escape, Street Brawl. Saved between sessions." />
+</p>
+
+> [!NOTE]
+> **Read-only and local.** The mod only reads Deadlock's own HUD panels. It never presses anything for you and sends no match data anywhere. Settings stay on your PC, and the only thing it fetches is a tiny `version.json` to see if an update is out.
+
+<br />
+
+<a name="install"></a>
+<img src="docs/assets/chapter-install.svg" width="100%" alt="Chapter II: Install" />
+
+1. **Download** `street_brawl_companion_dir.vpk` from the [latest release](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest).
+2. **Drop it into** `<Deadlock>/game/citadel/addons/` and name it the next free `pakNN_dir.vpk` (for example `pak08_dir.vpk` if CompLock already uses `pak01`–`pak07`).
+3. **Launch Deadlock.** The overlay appears in your next Street Brawl draft.
 
 > [!TIP]
-> Works right alongside **CompLock HUD++** (`pak01_dir.vpk`) with zero layout conflicts.
+> **Running CompLock?** You're already set up. It loads the `addons` folder, and the companion sits next to HUD++ with zero layout conflicts.
 
-<p align="center"><img src="docs/assets/rule.svg" width="100%" alt="" /></p>
+<details>
+<summary><b>Not using CompLock?</b> Turn on the addons folder first</summary>
+<br />
 
-## Features
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>&#x25C6; Instant Draft Advice (&lt; 30 ms)</h3>
-      Stamps the best card directly on screen with win-rate edge badges, dims passed-over cards (lighting them back up cleanly on hover), and flags when <strong>Re-rolling</strong> beats all three cards.
-    </td>
-    <td width="50%" valign="top">
-      <h3>&#x25C6; Live Build &amp; Match Tracking</h3>
-      Tracks your picks (handling absorbed upgrades and active/passive HUD rows), teammates' and enemies' top-bar item rows, live Bullet/Spirit Resist %, purchase feed, and hovered tooltips while honoring your active-item cap (<code>0–4</code>).
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>&#x25C6; Native Tab Ability Guide</h3>
-      Highlights the exact ability column and tier pill to upgrade when holding <strong>Tab</strong>, with an optional compact reminder above your AP counter when unspent AP can buy the next upgrade.
-    </td>
-    <td width="50%" valign="top">
-      <h3>&#x25C6; Escape-Menu Settings Drawer</h3>
-      Press <strong>Escape &rarr; STREET BRAWL</strong> to customize active-item limit, re-roll callouts, advice detail, Tab highlights, AP reminder, optional draft ability chart, card dimming, animations, and UI scale.
-    </td>
-  </tr>
-</table>
-
-<p align="center"><img src="docs/assets/rule.svg" width="100%" alt="" /></p>
-
-## Auto-Update
-
-Every time you click **Play** in Steam, the launch wrapper checks for a newer release, verifies the download, swaps only this mod's `pakNN_dir.vpk`, and restores `Game citadel/addons` in `gameinfo.gi` if a Deadlock patch overwrites it.
-
-### Linux
-
-Download [`sbc-launch.sh`](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest/download/sbc-launch.sh) (`chmod +x sbc-launch.sh`) or use `scripts/sbc-launch.sh` from this repo, then set **Deadlock &rarr; Properties &rarr; General &rarr; Launch Options**:
+Open `<Deadlock>/game/citadel/gameinfo.gi`, find `SearchPaths`, and make sure these lines sit above `Game citadel`:
 
 ```text
-/path/to/sbc-launch.sh %command%
+Mod     citadel
+Write   citadel
+Game    citadel/addons
 ```
 
-If you already use another launch wrapper (such as CompLock's `deadlock-launch`), place `sbc-launch` in front of it:
+The auto-updater below adds them for you automatically, including after Deadlock patches reset the file.
+</details>
 
-```text
-/path/to/sbc-launch.sh /path/to/deadlock-launch %command%
-```
+<sub>To remove the mod, delete its `pakNN_dir.vpk` from the `addons` folder.</sub>
 
-### Windows
+<br />
 
-Download [`sbc-launch.cmd`](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest/download/sbc-launch.cmd) and [`sbc-launch.ps1`](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest/download/sbc-launch.ps1) into the same folder, then set **Launch Options**:
+<a name="auto-update"></a>
+<img src="docs/assets/chapter-update.svg" width="100%" alt="Chapter III: Auto-update" />
 
-```text
-"C:\path\to\sbc-launch.cmd" %command%
-```
+Add one line to Deadlock's **Launch Options** in Steam and the mod keeps itself current. Every time you press **Play** it checks for a new release, swaps in the new file, and puts the `addons` line back if a Deadlock patch removed it. If you're offline or anything looks wrong, the game simply starts as normal.
 
-### Safeguards & In-Game Backup Notice
+<details>
+<summary><b>Linux</b> setup</summary>
+<br />
 
-- **Safe by default:** Uses short network timeouts (2–4 s) and verifies VPK v2 magic bytes, mod marker, and SHA-256 before replacing anything. If you are offline or any check fails, the game launches untouched.
-- **Manual terminal check:** Run `sbc-launch --check` or `sbc-launch --update-only`.
-- **In-game backup banner:** If you launch without the wrapper and a newer release is out, an `UPDATE` badge appears beside **STREET BRAWL** in the Escape menu with **Open GitHub** and **Copy link** buttons.
+1. Download [`sbc-launch.sh`](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest/download/sbc-launch.sh) and make it runnable: `chmod +x sbc-launch.sh`
+2. In Steam, open **Deadlock › Properties › General › Launch Options** and enter:
 
-### Privacy & Local Only
+   ```text
+   /path/to/sbc-launch.sh %command%
+   ```
 
-Reads Deadlock's local Panorama UI panels only — sends zero match inputs, telemetry, or analytics. Settings are stored locally inside Deadlock's embedded browser storage, and update checks make a single read-only fetch of `version.json`.
+   Already using another launcher, like CompLock's `deadlock-launch`? Put `sbc-launch.sh` in front of it:
 
-<p align="center"><img src="docs/assets/rule.svg" width="100%" alt="" /></p>
+   ```text
+   /path/to/sbc-launch.sh /path/to/deadlock-launch %command%
+   ```
+</details>
 
-## Build from Source
+<details>
+<summary><b>Windows</b> setup</summary>
+<br />
 
-Requires **Node.js 22.15+** (or 24 / 26) and a local **Deadlock** installation (the packager patches layouts directly from your installed `pak01_dir.vpk`; no Valve assets are stored in this repository).
+1. Download [`sbc-launch.cmd`](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest/download/sbc-launch.cmd) and [`sbc-launch.ps1`](https://github.com/rndaom/deadlock-street-brawl-companion/releases/latest/download/sbc-launch.ps1) into the same folder.
+2. In Steam, open **Deadlock › Properties › General › Launch Options** and enter:
+
+   ```text
+   "C:\path\to\sbc-launch.cmd" %command%
+   ```
+</details>
+
+<details>
+<summary><b>How it keeps you safe</b></summary>
+<br />
+
+- Downloads only from this repository's GitHub releases, with short time limits so a slow network never holds up your game.
+- Checks the file is a real Deadlock pack, carries the mod's marker, and matches the published SHA-256 before it replaces anything.
+- Swaps the file in one step, so a failed download never leaves a half-written mod behind.
+- In the game folder it only ever touches its own `pakNN_dir.vpk` and the `addons` line in `gameinfo.gi`.
+- Want to check by hand? Run `sbc-launch --check`, or `sbc-launch --update-only` to update without starting the game.
+</details>
+
+**Launched without it?** When a newer version is out, an `UPDATE` badge appears next to **Street Brawl** in the Escape menu, with buttons to open the release page or copy the link.
+
+<br />
+
+<a name="developers"></a>
+<img src="docs/assets/chapter-dev.svg" width="100%" alt="Chapter IV: For developers" />
+
+<details>
+<summary><b>Build from source</b></summary>
+<br />
+
+Needs **Node.js 22.15+** and a local Deadlock install. The packager patches the game's own layouts from your installed `pak01_dir.vpk`, so no Valve files live in this repository.
 
 ```bash
 npm ci
-npm run mod:install
-```
-
-```bash
+npm run mod:install   # build and install into <Deadlock>/game/citadel/addons/
 npm run typecheck
 npm test
-npm run mod:build
 ```
+</details>
 
-## Patch Refresh
-
-When Valve ships a new Deadlock update:
+<details>
+<summary><b>Refresh for a new Deadlock patch</b></summary>
+<br />
 
 ```bash
-npm run data:refresh
+npm run data:refresh   # new game data and Street Brawl statistics
 npm test
 npm run mod:install
-npm run mod:manifest
+npm run mod:manifest   # update docs/version.json for the release
 ```
+</details>
+
+<br />
 
 <p align="center"><img src="docs/assets/rule.svg" width="100%" alt="" /></p>
 
 <p align="center">
-  <sub>The retired desktop screen-reader app remains preserved in Git history under tag <a href="https://github.com/rndaom/deadlock-street-brawl-companion/releases/tag/v0.8.0"><code>v0.8.0</code></a>.</sub>
+  <sub>Unofficial fan-made mod, not affiliated with or endorsed by Valve. Deadlock is a trademark of Valve Corporation.<br />
+  The retired desktop app is preserved at tag <a href="https://github.com/rndaom/deadlock-street-brawl-companion/releases/tag/v0.8.0"><code>v0.8.0</code></a>.</sub>
 </p>
